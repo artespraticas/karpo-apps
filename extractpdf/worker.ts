@@ -15,6 +15,7 @@
 import type { App, FetchLike } from "@karpoland/sdk";
 import { createExtractPdf } from "./app.js";
 import { extractPdfManifest } from "./manifest.js";
+import iconDataUrl from "./public/icon.png";
 
 export interface Env {
   KARPO_API?: string;
@@ -41,6 +42,10 @@ interface Config {
 
 let cached: { key: string; app: App } | null = null;
 let keepAlive: ((promise: Promise<unknown>) => void) | null = null;
+const iconBytes = Uint8Array.from(
+  atob(iconDataUrl.slice(iconDataUrl.indexOf(",") + 1)),
+  (char) => char.charCodeAt(0),
+);
 
 const trimmed = (value: string | undefined) => (value ?? "").trim();
 
@@ -100,6 +105,15 @@ export default {
     const absent = missingOf(cfg);
     const path = request.method === "GET" ? new URL(request.url).pathname : "";
 
+    if (path === "/icon.png") {
+      return new Response(iconBytes, {
+        status: 200,
+        headers: {
+          "Content-Type": "image/png",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
     if (path === "/healthz") {
       return json(200, { ok: true, configured: absent.length === 0 });
     }

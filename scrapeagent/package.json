@@ -9,7 +9,7 @@
     "dev": "karpoland dev --manifest-cmd \"npm run -s manifest\" --run \"npm start\"",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "esbuild worker.ts --bundle --format=esm --platform=browser --target=es2022 --external:crypto --external:http --outfile=dist/worker.js --log-level=warning"
+    "build": "esbuild worker.ts --bundle --format=esm --platform=browser --target=es2022 --loader:.png=dataurl --external:crypto --external:http --outfile=dist/worker.js --log-level=warning"
   },
   "dependencies": {
     "@karpoland/sdk": "1.3.1",
