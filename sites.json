@@ -1,0 +1,20 @@
+{
+  "scrapeagent": {
+    "name": "Scrape Agent",
+    "siteId": "7f3d0a52-9b1e-4c4a-8e2a-2f6b1c9d4a01",
+    "appId": "2136783628645519360",
+    "manifest": "scrapeagent/freebuff-site.json",
+    "previewUrl": "https://scrape-agent-rf1k1y-preview.freebuff.site",
+    "productionUrl": "https://scrape-agent-rf1k1y.freebuff.site",
+    "secrets": ["KARPO_API", "KARPO_APP_KEY", "KARPO_SIGNING_SECRET", "KARPO_DOMAIN_TOKEN"]
+  },
+  "extractpdf": {
+    "name": "ExtractPDF",
+    "siteId": "3b6e9c14-2d7f-4a8b-9c31-5e0d7f2a6b02",
+    "appId": "2136783629434048512",
+    "manifest": "extractpdf/freebuff-site.json",
+    "previewUrl": "https://extractpdf-yojpha-preview.freebuff.site",
+    "productionUrl": "https://extractpdf-yojpha.freebuff.site",
+    "secrets": ["KARPO_API", "KARPO_APP_KEY", "KARPO_SIGNING_SECRET", "KARPO_DOMAIN_TOKEN"]
+  }
+}

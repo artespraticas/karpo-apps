@@ -1,0 +1,3 @@
+#!/bin/sh
+# The karpoland CLI of the SDK version in package.json (npm install first).
+exec npm exec --no -- karpoland "$@"
